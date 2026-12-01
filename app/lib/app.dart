@@ -10,6 +10,7 @@ import 'core/router/app_router.dart';
 import 'core/state/auto_refresh.dart';
 import 'features/call/presentation/call_ui.dart';
 import 'features/notifications/presentation/notice_peek.dart';
+import 'features/update/presentation/update_gate.dart';
 import 'l10n/app_localizations.dart';
 
 class FamilyApp extends ConsumerWidget {
@@ -88,14 +89,18 @@ class FamilyApp extends ConsumerWidget {
       // tapped on the phone. A LAYER over the column rather than a row in it:
       // a banner that pushed every screen down for twenty seconds and then let
       // it jump back would be read as the app shaking.
-      builder: (BuildContext context, Widget? child) => AutoRefresh(
-        child: NoticePeekHost(
-          router: router,
-          child: Column(
-            children: <Widget>[
-              const IncomingCallBanner(),
-              Expanded(child: child ?? const SizedBox.shrink()),
-            ],
+      // ⚠ UpdateGate is OUTERMOST: a build the association has retired must not
+      //   run the polls, the call banner or the notices underneath its notice.
+      builder: (BuildContext context, Widget? child) => UpdateGate(
+        child: AutoRefresh(
+          child: NoticePeekHost(
+            router: router,
+            child: Column(
+              children: <Widget>[
+                const IncomingCallBanner(),
+                Expanded(child: child ?? const SizedBox.shrink()),
+              ],
+            ),
           ),
         ),
       ),

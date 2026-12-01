@@ -1161,5 +1161,15 @@
   "noticePickerSearch": "ابحث بالاسم أو الرقم",
   "noticePickerAll": "تحديد الكل",
   "noticePickerNone": "مسح التحديد",
-  "noticePickerDone": "تم"
+  "noticePickerDone": "تم",
+  "updateRequiredTitle": "يلزم تحديث التطبيق",
+  "updateRequiredBody": "هذه النسخة قديمة ولا يمكن متابعة العمل بها. ثبّت النسخة الجديدة ثم افتح التطبيق من جديد.",
+  "updateRequiredVersion": "رقم نسختك: {version}",
+  "@updateRequiredVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

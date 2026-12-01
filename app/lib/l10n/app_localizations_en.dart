@@ -1856,4 +1856,16 @@ class LEn extends L {
 
   @override
   String get noticePickerDone => 'Done';
+
+  @override
+  String get updateRequiredTitle => 'An update is required';
+
+  @override
+  String get updateRequiredBody =>
+      'This version is out of date and can no longer be used. Install the new version, then open the app again.';
+
+  @override
+  String updateRequiredVersion(String version) {
+    return 'Your build: $version';
+  }
 }

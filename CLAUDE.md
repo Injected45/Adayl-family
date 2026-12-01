@@ -1929,3 +1929,22 @@ rows underneath. There is no server total for collective vouchers alone —
 figure here would be either a sum added up in Dart (money on binary floating
 point) or the wrong number under the right heading. «الإنفاق حسب الوجه» on the
 الصرف tab is where the outgoing totals live.
+
+## التحديث الإجباري (2026-12-02)
+
+`PATCH_20261202_force_update.sql` + `features/update/` + `SET_MIN_APP_BUILD.sql`.
+`association_settings.min_app_build` (0 = no force, the default) and
+`update_message`; `api_app_requirement()` answers any SIGNED-IN account.
+
+- ⚠ **AN UPDATE MUST NEVER CLOSE THE APP** — the association's rule. The gate
+  only shows a screen (`UpdateGate`, outermost in `MaterialApp.builder`, replacing
+  the app so nothing polls underneath), and **fails open**: a failed request, a
+  build number that cannot be read, or zero all leave the app running.
+  `update_gate_test.dart` pins each.
+- ⚠ **NOT CHECKED BEFORE SIGN-IN**: `anon` holds no function in this project and
+  the lockdown asserts it. The sign-in screen is never blocked; the stop comes
+  right after login.
+- ⚠ **THE BUILD NUMBER IS THE PART AFTER `+` in `app/pubspec.yaml`.** It must be
+  raised for every release, or a new APK is indistinguishable from the old one.
+  Order: build and distribute, confirm it is installed, THEN run
+  `SET_MIN_APP_BUILD.sql` — the reverse locks people out with nothing to install.

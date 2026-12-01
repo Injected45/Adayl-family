@@ -3342,6 +3342,24 @@ abstract class L {
   /// In ar, this message translates to:
   /// **'تم'**
   String get noticePickerDone;
+
+  /// No description provided for @updateRequiredTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يلزم تحديث التطبيق'**
+  String get updateRequiredTitle;
+
+  /// No description provided for @updateRequiredBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه النسخة قديمة ولا يمكن متابعة العمل بها. ثبّت النسخة الجديدة ثم افتح التطبيق من جديد.'**
+  String get updateRequiredBody;
+
+  /// No description provided for @updateRequiredVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم نسختك: {version}'**
+  String updateRequiredVersion(String version);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

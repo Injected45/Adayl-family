@@ -1864,4 +1864,16 @@ class LAr extends L {
 
   @override
   String get noticePickerDone => 'تم';
+
+  @override
+  String get updateRequiredTitle => 'يلزم تحديث التطبيق';
+
+  @override
+  String get updateRequiredBody =>
+      'هذه النسخة قديمة ولا يمكن متابعة العمل بها. ثبّت النسخة الجديدة ثم افتح التطبيق من جديد.';
+
+  @override
+  String updateRequiredVersion(String version) {
+    return 'رقم نسختك: $version';
+  }
 }

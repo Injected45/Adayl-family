@@ -8,6 +8,7 @@ import '../../features/finance/presentation/providers.dart' as finance;
 import '../../features/notifications/presentation/providers.dart' as notices;
 import '../../features/oversight/presentation/providers.dart' as oversight;
 import '../../features/proposals/presentation/providers.dart' as proposals;
+import '../../features/update/presentation/providers.dart' as update;
 
 /// Throws away every cached read so the next build refetches from the database.
 ///
@@ -99,4 +100,6 @@ void refreshAll(WidgetRef ref) {
   ref.invalidate(oversight.auditProvider);
   ref.invalidate(oversight.usersProvider);
   ref.invalidate(oversight.editableSettingsProvider);
+
+  ref.invalidate(update.appRequirementProvider);
 }

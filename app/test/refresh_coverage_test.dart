@@ -35,6 +35,9 @@ void main() {
     'financeRepositoryProvider': 'a client, not data',
     'oversightRepositoryProvider': 'a client, not data',
     'chatRepositoryProvider': 'a client, not data',
+    'updateRepositoryProvider': 'a client, not data',
+    // The build number of the installed APK cannot change while it runs.
+    'appBuildProvider': 'a constant of this install',
 
     // UI state the user is holding. Refreshing these would clear a search box
     // or a filter mid-use, which is the opposite of what a refresh is for.

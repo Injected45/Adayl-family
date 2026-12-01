@@ -796,5 +796,15 @@
   "noticePickerSearch": "Search by name or number",
   "noticePickerAll": "Select all",
   "noticePickerNone": "Clear selection",
-  "noticePickerDone": "Done"
+  "noticePickerDone": "Done",
+  "updateRequiredTitle": "An update is required",
+  "updateRequiredBody": "This version is out of date and can no longer be used. Install the new version, then open the app again.",
+  "updateRequiredVersion": "Your build: {version}",
+  "@updateRequiredVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }
