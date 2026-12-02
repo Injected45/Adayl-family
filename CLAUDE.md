@@ -1966,3 +1966,27 @@ point) or the wrong number under the right heading. «الإنفاق حسب ال
 ليس مثبتًا» رغم أن الملف سليم (ثُبّت نسخة x86_64 منه على المحاكي) واشتغل الملف الشامل
 فورًا. السبب الدقيق لم يُعرف، لذلك: لا تُرسل ملفًا مقسَّمًا لأحد. وما ورد أعلاه من
 «وزّع الملف arm64» بعد `--split` ليس هو الطريق.
+
+## قاعدة الإصدار: ثلاثة أشياء معًا (2026-12-02)
+
+كل إصدار جديد يُوزَّع يتم هكذا، **كلها معًا ولا يُترك واحد منها**:
+
+1. رفع رقم الإصدار في `app/pubspec.yaml` (`01.00.RR+B`، يزيد الاثنان بواحد).
+2. بناء الـAPK الشامل: `build_apk.bat` (بدون `--split`).
+3. بناء الموقع وضغطه: `build_web.bat` ← `app\build\adayl-web.zip`، ثم يُسحب الملف إلى
+   `https://app.netlify.com/projects/adayl/deploys`. الرابط: `https://adayl.netlify.app`.
+
+وبعدها تُحفظ التغييرات وتُرفع إلى GitHub. لا يُنشأ APK بدون تحديث الرابط ولا العكس.
+
+⚠ **الموقع يُرفع مضغوطًا بشرطات مائلة للأمام فقط.** `Compress-Archive` في PowerShell 5.1
+يكتب الشرطات المعكوسة، فيُسقط Netlify مجلدي `canvaskit` و`assets` ويظهر الموقع فارغًا. لذلك
+`tool/zip_web.ps1`. وسحب المجلد نفسه إلى Netlify رفع الملفات ناقصة مرة، فلا يُستعمل.
+
+⚠ **دخول Google على الويب** يمرّ بعميل Web في مشروع Google Cloud `adyl-dev`
+(`581970576385-nc7vk2…`)، وليس بالعميل الذي في `run_emulator.bat` و`build_apk.bat`
+(`891008495666-6bl9gct…`، وهو لأندرويد). يلزم:
+ - `https://adayl.netlify.app` في **Authorized JavaScript origins** لعميل adayl-web؛
+ - الرقمان في Supabase ← Providers ← Google ← **Client IDs** مفصولين بفاصلة؛
+ - **Skip nonce checks** مفعّل: رمز Google على الويب يحمل nonce والتطبيق لا يرسله،
+   فيرفض Supabase بـ«Passed nonce and nonce in id token should either both exist or not».
+ - الموقع على Netlify مضبوط **Public**؛ الافتراضي Private ويطلب من الزائر دخول Netlify.
