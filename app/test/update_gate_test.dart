@@ -42,6 +42,15 @@ Future<void> _pump(
 }
 
 void main() {
+  test('⚠ a split APK''s versionCode is reduced to the pubspec build number', () {
+    expect(buildFromVersionCode(2), 2, reason: 'universal');
+    expect(buildFromVersionCode(1002), 2, reason: 'armeabi-v7a');
+    expect(buildFromVersionCode(2002), 2, reason: 'arm64-v8a');
+    expect(buildFromVersionCode(4002), 2, reason: 'x86_64');
+    expect(buildFromVersionCode(2001), 1, reason: 'the old build stays older');
+    expect(buildFromVersionCode(null), isNull);
+  });
+
   test('zero is «no force», whatever the build', () {
     expect(const AppRequirement(minBuild: 0).blocks(0), isFalse);
     expect(const AppRequirement(minBuild: 0).blocks(99), isFalse);
