@@ -1948,3 +1948,10 @@ point) or the wrong number under the right heading. «الإنفاق حسب ال
   raised for every release, or a new APK is indistinguishable from the old one.
   Order: build and distribute, confirm it is installed, THEN run
   `SET_MIN_APP_BUILD.sql` — the reverse locks people out with nothing to install.
+
+## ترقيم الإصدار (2026-12-02)
+
+`app/pubspec.yaml` يكتب الإصدار هكذا: `01.00.RR+B`، كل جزء من رقمين. الجزء الأيمن RR
+هو رقم الإصدار (01.00.01 ثم 01.00.02 ثم 01.00.03 …)، و`+B` رقم البناء الذي يقارنه
+التحديث الإجباري. يُرفع الاثنان بواحد عند كل إصدار يُوزَّع، ولا يُعاد استخدام رقم بناء.
+أول إصدار بهذا النظام `01.00.01+2`.
