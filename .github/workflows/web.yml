@@ -1,0 +1,72 @@
+# Publishes the app as a website (GitHub Pages) so it can be opened from a phone
+# browser, e.g. an iPhone. Runs by hand from the Actions tab, and on every push
+# to main that touches app/.
+#
+# One-time setup, by the repository owner:
+#   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+# The address is then  https://<owner>.github.io/Adayl-family/
+#
+# NOTHING SECRET IS HERE. The Supabase URL and anon key ship inside every APK and
+# are public by design (every rule is enforced in PostgreSQL); the Google client id
+# is a public identifier. The service_role key and the DB password must never be
+# added to this file.
+name: web
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/web.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  SUPABASE_URL: https://wvryyidbjvvomurvfhpw.supabase.co
+  SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2cnl5aWRianZ2b211cnZmaHB3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY3MjgzMzgsImV4cCI6MjEwMjMwNDMzOH0.ZvppQmbFK_mU-XWocTFqc9zIUW0CTb9lctD_9yuZ8nk
+  GOOGLE_WEB_CLIENT_ID: 891008495666-6bl9gctfge1rku7fd79421auqjikor12.apps.googleusercontent.com
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+          channel: stable
+          cache: true
+
+      - name: Build
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter build web --release --base-href /Adayl-family/ \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
+            --dart-define=GOOGLE_SERVER_CLIENT_ID="$GOOGLE_WEB_CLIENT_ID" \
+            --dart-define=GOOGLE_CLIENT_ID="$GOOGLE_WEB_CLIENT_ID"
+          # Pages serves 404.html for an unknown path; a reload on a deep link
+          # must land back in the app instead of on a dead page.
+          cp build/web/index.html build/web/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
